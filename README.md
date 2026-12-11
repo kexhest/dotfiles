@@ -11,6 +11,14 @@ Used on two machines: a laptop (`mac`) and a Mac mini homelab server (`server`).
 - Per-machine settings and secrets stay out of the repo:
   - `~/.gitconfig`: `user.email`, credential helpers, work `includeIf`. Git reads it after `~/.config/git/config`.
   - `~/.zshrc.local`: sourced at the end of `.zshrc`. Prefer Keychain lookups to plaintext: `security add-generic-password -s NAME -a "$USER" -w`, then `$(security find-generic-password -s NAME -a "$USER" -w)`.
+  - Project secrets such as `ANTHROPIC_API_KEY` go in that project's `mise.toml`, not the global shell (a global key can make Claude Code bill the API instead of the subscription):
+
+    ```toml
+    [env]
+    ANTHROPIC_API_KEY = "{{ exec(command='security find-generic-password -s ANTHROPIC_API_KEY -a $USER -w') }}"
+    ```
+
+- After adding a file under `home/`, run `./script/sync` again: it links files one by one.
 
 ## Installation
 

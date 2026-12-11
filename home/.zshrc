@@ -39,8 +39,6 @@ export EDITOR='nvim'
 
 export HOMEBREW_NO_ANALYTICS=1
 
-export ANTHROPIC_API_KEY="$(security find-generic-password -s ANTHROPIC_API_KEY -a "$USER" -w 2>/dev/null)"
-
 export LANG=en_US.UTF-8;
 export LC_ALL=en_US.UTF-8;
 
