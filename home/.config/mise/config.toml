@@ -1,0 +1,9 @@
+# Global defaults; a project's mise.toml (or .nvmrc) overrides these.
+[tools]
+node = "lts"
+bun = "latest"
+go = "latest"
+rust = "latest"
+
+[settings]
+idiomatic_version_file_enable_tools = ["node"]

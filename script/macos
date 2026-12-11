@@ -2,23 +2,22 @@
 
 set -ex
 
+name=${1:?usage: script/macos <computer-name>}
+
 # Ask for the administrator password upfront
 sudo -v
 
 # Set computer name (as done via System Preferences -> Sharing)
-sudo scutil --set ComputerName "lucy"
-sudo scutil --set HostName "lucy"
-sudo scutil --set LocalHostName "lucy"
-sudo defaults write /Library/Preferences/SystemConfiguration/com.apple.smb.server NetBIOSName -string "lucy"
+sudo scutil --set ComputerName "$name"
+sudo scutil --set HostName "$name"
+sudo scutil --set LocalHostName "$name"
+sudo defaults write /Library/Preferences/SystemConfiguration/com.apple.smb.server NetBIOSName -string "$name"
 
 # Require password immediately after sleep or screen saver (prompts for your password).
 sysadminctl -screenLock immediate -password -
 
 # Create Developer directory in the user folder
 mkdir -p ~/Developer
-
-# Set 1.1.1.1 as default DNS servers
-sudo networksetup -setdnsservers Wi-Fi 1.1.1.1 1.0.0.1 2606:4700:4700::1111 2606:4700:4700::1001
 
 # Add login screen message.
 sudo defaults write /Library/Preferences/com.apple.loginwindow LoginwindowText "Found this computer? Please contact Magnus Bergman at magnus.bergman@pm.me"

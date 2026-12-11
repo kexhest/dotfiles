@@ -75,13 +75,9 @@
 
 [core]
 	ignoreCase = false
-	excludesfile = ~/.gitignore
 	trustctime = false
 	whitespace = space-before-tab,-indent-with-non-tab,trailing-space
 	untrackedCache = true
-
-[credential]
-	helper = osxkeychain
 
 [diff]
 	algorithm = patience
@@ -98,9 +94,7 @@
 
 [user]
 	name = Magnus Bergman
-	email = karlmagnusbergman@gmail.com
-
-	signingkey =
+	# email and signingkey live in ~/.gitconfig, which is per machine and untracked.
 
 [gpg]
         program = gpg

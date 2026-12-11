@@ -1,11 +1,29 @@
 eval "$(/opt/homebrew/bin/brew shellenv)"
 
-export ZSH="$HOME/.oh-my-zsh"
+# Completion (brew shellenv already added Homebrew's completions to fpath)
+autoload -Uz compinit && compinit
+zstyle ':completion:*' menu select
+zstyle ':completion:*' matcher-list 'm:{a-zA-Z}={A-Za-z}'
 
-plugins=(brew git node npm macos)
+# History
+HISTFILE=~/.zsh_history
+HISTSIZE=50000
+SAVEHIST=50000
+setopt extended_history share_history hist_ignore_all_dups hist_ignore_space
+
+# Up/down arrows search history by what's already typed
+autoload -Uz up-line-or-beginning-search down-line-or-beginning-search
+zle -N up-line-or-beginning-search
+zle -N down-line-or-beginning-search
+bindkey '^[[A' up-line-or-beginning-search
+bindkey '^[[B' down-line-or-beginning-search
+
+setopt auto_cd
+export CLICOLOR=1
 
 eval "$(starship init zsh)"
 eval "$(zoxide init zsh)"
+eval "$(mise activate zsh)"
 eval "$(fzf --zsh)"
 # eval "$(pyenv init -)"
 
@@ -19,17 +37,12 @@ export PATH=${PATH}:${PNPM_HOME};
 export EDITOR='nvim'
 export GPG_TTY=$(tty)
 
-export NVM_DIR=~/.nvm
-source $(brew --prefix nvm)/nvm.sh
-
 export HOMEBREW_NO_ANALYTICS=1
 
 export ANTHROPIC_API_KEY="$(security find-generic-password -s ANTHROPIC_API_KEY -a "$USER" -w 2>/dev/null)"
 
 export LANG=en_US.UTF-8;
 export LC_ALL=en_US.UTF-8;
-
-source $ZSH/oh-my-zsh.sh
 
 alias update='source ~/bin/update'
 alias cleanup='source ~/bin/cleanup'
@@ -69,24 +82,5 @@ function token() {
   openssl rand -base64 40 | sed 's/[^a-zA-Z0-9]//g' | cut -c1-48 | pbcopy
 }
 
-autoload -U add-zsh-hook
-load-nvmrc() {
-  local node_version="$(nvm version)"
-  local nvmrc_path="$(nvm_find_nvmrc)"
-
-  if [ -n "$nvmrc_path" ]; then
-    local nvmrc_node_version=$(nvm version "$(cat "${nvmrc_path}")")
-
-    if [ "$nvmrc_node_version" = "N/A" ]; then
-      nvm install
-      nvm install-latest-npm
-    elif [ "$nvmrc_node_version" != "$node_version" ]; then
-      nvm use
-    fi
-  elif [ "$node_version" != "$(nvm version default)" ]; then
-    echo "Reverting to nvm default version"
-    nvm use default
-  fi
-}
-add-zsh-hook chpwd load-nvmrc
-load-nvmrc
+# Per-machine settings and secrets; untracked.
+[[ -f ~/.zshrc.local ]] && source ~/.zshrc.local

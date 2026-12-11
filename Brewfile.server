@@ -1,0 +1,5 @@
+# Mac mini homelab server. Services themselves are configured in the homelab repo.
+brew 'beszel-agent'
+brew 'cloudflared'
+brew 'ollama'
+brew 'whisper.cpp'

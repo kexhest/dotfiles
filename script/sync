@@ -1,10 +1,22 @@
 #!/usr/bin/env bash
 
+# Symlink every file under home/ into $HOME, so edits land in the repo.
+# An existing regular file is moved aside to <file>.bak, never overwritten.
+
 set -e
 
-read -p "This may overwrite existing files in your home directory. Are you sure? (y/n) " -n 1
-echo
-if [[ ${REPLY} =~ ^[Yy]$ ]]; then
-  rsync -avh ./home/ "$HOME";
-  chflags hidden "$HOME/bin";
-fi;
+cd "$(dirname "$0")/../home"
+
+find . -type f | while read -r f; do
+  src="$PWD/${f#./}"
+  dst="$HOME/${f#./}"
+  mkdir -p "$(dirname "$dst")"
+  if [[ -e "$dst" && ! -L "$dst" ]]; then
+    mv "$dst" "$dst.bak"
+    echo "backed up $dst -> $dst.bak"
+  fi
+  ln -sfn "$src" "$dst"
+  echo "linked $dst"
+done
+
+chflags hidden "$HOME/bin"

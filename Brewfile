@@ -1,0 +1,17 @@
+# Both machines. Machine-specific: Brewfile.mac, Brewfile.server.
+# Language runtimes come from mise (home/.config/mise/config.toml), not Homebrew.
+brew 'bat'
+brew 'fd'
+brew 'fzf'
+brew 'gh'
+brew 'git'
+brew 'git-lfs'
+brew 'mise'
+brew 'neovim'
+brew 'sops'
+brew 'age'
+brew 'starship'
+brew 'wget'
+brew 'zoxide'
+cask 'claude-code'
+cask 'orbstack'

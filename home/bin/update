@@ -20,6 +20,9 @@ rm -rfv $(brew --cache)/*
 brew tap --repair
 brew cleanup
 
+log 'Update mise tools...'
+mise upgrade
+
 log 'Update npm...'
 npm install --global npm@latest
 npm update --global
