@@ -1,0 +1,30 @@
+# Font
+font-family = Liga SFMono Nerd Font
+font-size = 13
+font-thicken = true
+
+# Cursor
+cursor-style = block
+cursor-style-blink = false
+
+# Window
+background-opacity = 0.88
+background-blur = 48
+window-padding-x = 8
+window-padding-y = 8
+macos-titlebar-style = tabs
+mouse-hide-while-typing = false
+macos-window-shadow = false
+
+# Allow Option to act as Alt (for word-jump bindings below)
+macos-option-as-alt = true
+
+# Theme (built into Ghostty)
+theme = Catppuccin Mocha
+
+# Keybindings
+keybind = alt+left=esc:b
+keybind = alt+right=esc:f
+keybind = cmd+left=text:\x1bOH
+keybind = cmd+right=text:\x1bOF
+keybind = shift+enter=text:\x1b\r
