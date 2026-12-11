@@ -19,6 +19,9 @@ sudo systemsetup -setrestartfreeze on ||
 sudo systemsetup -setremotelogin on ||
   echo "Turn on Remote Login in System Settings > General > Sharing; FileVault unlock over SSH needs it."
 
+# Tailscale as a system daemon, so it is up after a FileVault unlock even without a GUI login.
+sudo brew services start tailscale
+
 # Download updates, but never install macOS updates unattended: the reboot would wait for a FileVault unlock.
 sudo defaults write /Library/Preferences/com.apple.SoftwareUpdate AutomaticDownload -bool true
 sudo defaults write /Library/Preferences/com.apple.SoftwareUpdate AutomaticallyInstallMacOSUpdates -bool false

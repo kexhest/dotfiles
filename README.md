@@ -32,6 +32,8 @@ Don't run `brew bundle cleanup --force`: apps installed outside the Brewfiles wo
 1. Turn on Screen Sharing in System Settings > General > Sharing, to log in after a FileVault unlock.
 1. Test the reboot path before relying on it: reboot, `ssh` in to unlock FileVault, then check whether your user session started with `launchctl print gui/$(id -u)`. OrbStack, Ollama and anything else running as your user only start once you are logged in.
 1. Keep SSH password authentication on until that test passes: the FileVault unlock asks for your password.
+1. Nothing on the disk runs before the FileVault unlock, Tailscale included. To unlock from outside the LAN, SSH to the NAS or Pi over Tailscale and from there to the Mac mini's LAN address.
+1. Join the tailnet once: `sudo tailscale up`
 
 ## Laptop only
 

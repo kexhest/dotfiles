@@ -2,4 +2,6 @@
 brew 'beszel-agent'
 brew 'cloudflared'
 brew 'ollama'
+# The only Tailscale variant that runs before login; started as a system service by script/server.
+brew 'tailscale'
 brew 'whisper.cpp'
