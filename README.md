@@ -45,7 +45,6 @@ Don't run `brew bundle cleanup --force`: apps installed outside the Brewfiles wo
 
 ## Laptop only
 
-1. Install third-party libraries with npm: `./script/npm`
 1. Set up settings sync in Visual Studio Code.
 1. Disable "Load remote content in messages" in Mail.
 1. Turn off Handoff, and set "Recent items" to None in General settings.

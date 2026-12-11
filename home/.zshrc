@@ -43,7 +43,6 @@ export LANG=en_US.UTF-8;
 export LC_ALL=en_US.UTF-8;
 
 alias update='source ~/bin/update'
-alias cleanup='source ~/bin/cleanup'
 alias vim='nvim'
 alias cat='bat'
 alias d='cd ~/Developer'

@@ -23,9 +23,5 @@ brew cleanup
 log 'Update mise tools...'
 mise upgrade
 
-log 'Update npm...'
-npm install --global npm@latest
-npm update --global
-
 # Revoke sudo access again
 sudo -k

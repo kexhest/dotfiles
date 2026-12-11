@@ -1,6 +1,0 @@
-#!/bin/bash
-
-npm install --global \
-  npm-check-updates \
-  prettier \
-  tldr
