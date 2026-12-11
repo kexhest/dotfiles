@@ -1,6 +1,8 @@
+eval "$(/opt/homebrew/bin/brew shellenv)"
+
 export ZSH="$HOME/.oh-my-zsh"
 
-plugins=(brew git node npm macos z)
+plugins=(brew git node npm macos)
 
 eval "$(starship init zsh)"
 eval "$(zoxide init zsh)"
@@ -8,11 +10,9 @@ eval "$(fzf --zsh)"
 # eval "$(pyenv init -)"
 
 export PATH=${PATH}:${HOME}/bin;
-export PATH=${PATH}:/usr/local/sbin;
 export PATH=${PATH}:${HOME}/.local/bin;
-export PATH=${PATH}:/usr/local/share/npm/bin;
 
-export PNPM_HOME="/Users/kexhest/Library/pnpm"
+export PNPM_HOME="$HOME/Library/pnpm"
 
 export PATH=${PATH}:${PNPM_HOME};
 
@@ -22,7 +22,6 @@ export GPG_TTY=$(tty)
 export NVM_DIR=~/.nvm
 source $(brew --prefix nvm)/nvm.sh
 
-export HOMEBREW_GITHUB_API_TOKEN=
 export HOMEBREW_NO_ANALYTICS=1
 
 export ANTHROPIC_API_KEY="$(security find-generic-password -s ANTHROPIC_API_KEY -a "$USER" -w 2>/dev/null)"
@@ -54,7 +53,7 @@ function c() {
   if [ $# -eq 0 ]; then
     code .;
   else
-    code '$@';
+    code "$@";
   fi
 }
 
@@ -62,7 +61,7 @@ function o() {
   if [ $# -eq 0 ]; then
     open .;
   else
-    open '$@';
+    open "$@";
   fi
 }
 

@@ -11,9 +11,8 @@ sudo scutil --set HostName "lucy"
 sudo scutil --set LocalHostName "lucy"
 sudo defaults write /Library/Preferences/SystemConfiguration/com.apple.smb.server NetBIOSName -string "lucy"
 
-# Set some basic security settings.
-defaults write com.apple.screensaver askForPassword -int 1
-defaults write com.apple.screensaver askForPasswordDelay -int 0
+# Require password immediately after sleep or screen saver (prompts for your password).
+sysadminctl -screenLock immediate -password -
 
 # Create Developer directory in the user folder
 mkdir -p ~/Developer
@@ -67,7 +66,7 @@ defaults write com.apple.finder CreateDesktop -bool false
 
 # New Finder windows shows Home directory
 defaults write com.apple.finder NewWindowTarget -string "PfHm"
-defaults write com.apple.finder NewWindowTargetPath -string "file:///Users/kexhest/"
+defaults write com.apple.finder NewWindowTargetPath -string "file://${HOME}/"
 
 # Disable the warning when changing a file extension
 defaults write com.apple.finder FXEnableExtensionChangeWarning -bool false
@@ -87,14 +86,10 @@ defaults write com.apple.dock tilesize -int 48
 # Automatically hide and show the Dock.
 defaults write com.apple.dock autohide -bool true
 
-# Disable the dashboard feature.
-defaults write com.apple.dashboard mcx-disabled -bool true
-
 # Show week numbers in Calendar.app
 defaults write com.apple.iCal "Show Week Numbers" -bool true
 
-# Don't open Spotify at login
-defaults write com.spotify.client AutoStartSettingIsHidden -bool false
+killall Finder Dock
 
 # Revoke sudo access again
 sudo -k
