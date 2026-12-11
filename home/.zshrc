@@ -35,7 +35,6 @@ export PNPM_HOME="$HOME/Library/pnpm"
 export PATH=${PATH}:${PNPM_HOME};
 
 export EDITOR='nvim'
-export GPG_TTY=$(tty)
 
 export HOMEBREW_NO_ANALYTICS=1
 

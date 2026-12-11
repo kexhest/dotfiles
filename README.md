@@ -9,7 +9,7 @@ Used on two machines: a laptop (`mac`) and a Mac mini homelab server (`server`).
 - `home/` is symlinked into `$HOME` by `script/sync`, so edits made in `$HOME` land in this repo.
 - `Brewfile` is for both machines; `Brewfile.mac` and `Brewfile.server` are per machine. Language runtimes come from mise (`home/.config/mise/config.toml`), not Homebrew.
 - Per-machine settings and secrets stay out of the repo:
-  - `~/.gitconfig`: `user.email`, `user.signingkey`, credential helpers, work `includeIf`. Git reads it after `~/.config/git/config`.
+  - `~/.gitconfig`: `user.email`, credential helpers, work `includeIf`. Git reads it after `~/.config/git/config`.
   - `~/.zshrc.local`: sourced at the end of `.zshrc`. Prefer Keychain lookups to plaintext: `security add-generic-password -s NAME -a "$USER" -w`, then `$(security find-generic-password -s NAME -a "$USER" -w)`.
 
 ## Installation
@@ -19,6 +19,7 @@ Used on two machines: a laptop (`mac`) and a Mac mini homelab server (`server`).
 1. Install [Homebrew](https://brew.sh/), then the packages for this machine: `./script/brew mac` or `./script/brew server`
 1. Set macOS defaults: `./script/macos <computer-name>`
 1. Link the dotfiles: `./script/sync`, then create `~/.gitconfig` with `user.email`.
+1. Register the SSH key for commit signing: `gh auth refresh -h github.com -s admin:ssh_signing_key`, then `gh ssh-key add ~/.ssh/id_ed25519.pub --type signing --title <computer-name>`
 1. Install runtimes: `mise install`
 1. [Turn on FileVault](https://support.apple.com/en-us/HT204837).
 1. Install any remaining software updates: `sudo softwareupdate --install --all`

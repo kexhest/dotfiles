@@ -94,7 +94,8 @@
 
 [user]
 	name = Magnus Bergman
-	# email and signingkey live in ~/.gitconfig, which is per machine and untracked.
+	signingkey = ~/.ssh/id_ed25519.pub
+	# email lives in ~/.gitconfig, which is per machine and untracked.
 
 [gpg]
-        program = gpg
+	format = ssh
