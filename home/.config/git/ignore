@@ -3,3 +3,4 @@
 .tags*
 node_modules
 npm-debug.log
+.claude/worktrees/

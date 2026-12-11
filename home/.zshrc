@@ -25,6 +25,7 @@ eval "$(starship init zsh)"
 eval "$(zoxide init zsh)"
 eval "$(mise activate zsh)"
 eval "$(fzf --zsh)"
+command -v wt >/dev/null && eval "$(command wt config shell init zsh)"
 # eval "$(pyenv init -)"
 
 export PATH=${PATH}:${HOME}/bin;

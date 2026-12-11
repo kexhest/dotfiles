@@ -19,11 +19,11 @@
 	tags = tag --list
 
 	# Show the diff between the latest commit and the current state.
-	d = !"git diff-index --quiet HEAD -- || clear; git --no-pager diff --patch-with-stat ':(exclude)*lock*'"
+	d = !"git diff-index --quiet HEAD -- || clear; git diff --patch-with-stat ':(exclude)*lock*'"
 
 	# Remove branches that have already been merged with master
 	# a.k.a. ‘delete merged’.
-	dm = "!git branch --merged | grep -v '\\*' | xargs -n 1 git branch -d"
+	dm = "!git branch --merged | grep -vE '^\\*|^[[:space:]]*(main|master)$' | xargs -n 1 git branch -d"
 
 	# Switch to a branch, creating it if necessary.
 	go = "!f() { git checkout -b \"$1\" 2> /dev/null || git checkout \"$1\"; }; f"
@@ -75,6 +75,7 @@
 
 [core]
 	ignoreCase = false
+	pager = delta
 	trustctime = false
 	whitespace = space-before-tab,-indent-with-non-tab,trailing-space
 	untrackedCache = true
@@ -82,14 +83,34 @@
 [diff]
 	algorithm = patience
 	renames = copies
+	colorMoved = default
+
+[interactive]
+	diffFilter = delta --color-only
+
+[delta]
+	navigate = true
+
+[fetch]
+	prune = true
+
+[rebase]
+	autoSquash = true
+	autoStash = true
+	updateRefs = true
+
+[rerere]
+	enabled = true
 
 [github]
 	user = kexhest
 
 [merge]
 	log = true
+	conflictStyle = zdiff3
 
 [push]
+	autoSetupRemote = true
 	followTags = true
 
 [user]
