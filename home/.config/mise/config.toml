@@ -1,9 +1,11 @@
 # Global defaults; a project's mise.toml (or .nvmrc) overrides these.
 [tools]
-node = "lts"
+node = "latest"
 bun = "latest"
 go = "latest"
 rust = "latest"
+pnpm = "latest"
+agent-browser = "latest"
 
 [settings]
 idiomatic_version_file_enable_tools = ["node"]
