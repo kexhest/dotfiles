@@ -1,0 +1,28 @@
+#!/bin/bash
+
+# Mac mini homelab server: stay awake, come back after a power cut, reachable over SSH.
+# Run after script/macos. FileVault stays on; after a reboot, unlock it over SSH (macOS 26+).
+
+set -ex
+
+sudo -v
+
+# Never sleep; turn the display off after 10 minutes.
+sudo pmset -a sleep 0 disksleep 0 displaysleep 10
+
+# Power back on after a power failure; wake on network access.
+sudo pmset -a autorestart 1 womp 1
+
+# systemsetup may need Full Disk Access for the terminal; say what to do instead of stopping.
+sudo systemsetup -setrestartfreeze on ||
+  echo "Could not enable restart after freeze: give the terminal Full Disk Access and rerun."
+sudo systemsetup -setremotelogin on ||
+  echo "Turn on Remote Login in System Settings > General > Sharing; FileVault unlock over SSH needs it."
+
+# Download updates, but never install macOS updates unattended: the reboot would wait for a FileVault unlock.
+sudo defaults write /Library/Preferences/com.apple.SoftwareUpdate AutomaticDownload -bool true
+sudo defaults write /Library/Preferences/com.apple.SoftwareUpdate AutomaticallyInstallMacOSUpdates -bool false
+
+sudo -k
+
+pmset -g
