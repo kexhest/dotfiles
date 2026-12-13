@@ -40,7 +40,7 @@ Do steps 1–5 at the machine itself: they ask for passwords and macOS permissio
 1. Register the key for commit signing: `gh auth refresh -h github.com -s admin:ssh_signing_key`, then `gh ssh-key add ~/.ssh/id_ed25519.pub --type signing --title <computer-name>`
 1. Install runtimes: `mise install`
 1. Open `nvim` once and wait: it installs its plugins, parsers and language servers on the first normal start.
-1. *(server)* Join the tailnet: `sudo tailscale up`
+1. *(server)* Join the tailnet with a `tag:server` auth key, as described in the homelab repo's `docs/mac-mini.md`. Not a plain `sudo tailscale up`: that logs the server in as you, and the login expires.
 1. [Turn on FileVault](https://support.apple.com/en-us/HT204837). *(server)* Then test the reboot path before relying on it (see below).
 1. Install any remaining software updates: `sudo softwareupdate --install --all`
 
