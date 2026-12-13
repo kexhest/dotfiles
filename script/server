@@ -26,26 +26,6 @@ sudo brew services start tailscale
 sudo defaults write /Library/Preferences/com.apple.SoftwareUpdate AutomaticDownload -bool true
 sudo defaults write /Library/Preferences/com.apple.SoftwareUpdate AutomaticallyInstallMacOSUpdates -bool false
 
-# Start OrbStack after a FileVault unlock over SSH, without waiting for a GUI login.
-sudo tee /Library/LaunchDaemons/com.kexhest.orbstack.plist >/dev/null <<EOF
-<?xml version="1.0" encoding="UTF-8"?>
-<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
-<plist version="1.0">
-<dict>
-  <key>Label</key><string>com.kexhest.orbstack</string>
-  <key>UserName</key><string>$USER</string>
-  <key>EnvironmentVariables</key><dict><key>HOME</key><string>$HOME</string></dict>
-  <key>ProgramArguments</key><array><string>/opt/homebrew/bin/orb</string><string>start</string></array>
-  <key>RunAtLoad</key><true/>
-  <!-- orb start exits once the VM runs; keep launchd from killing what it started -->
-  <key>AbandonProcessGroup</key><true/>
-  <key>StandardErrorPath</key><string>/tmp/orbstack-start.log</string>
-</dict>
-</plist>
-EOF
-sudo launchctl bootout system/com.kexhest.orbstack 2>/dev/null || true
-sudo launchctl bootstrap system /Library/LaunchDaemons/com.kexhest.orbstack.plist
-
 sudo -k
 
 pmset -g
