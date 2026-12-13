@@ -28,3 +28,6 @@ keybind = alt+right=esc:f
 keybind = cmd+left=text:\x1bOH
 keybind = cmd+right=text:\x1bOF
 keybind = shift+enter=text:\x1b\r
+
+# Install Ghostty terminfo on hosts you SSH into, so backspace and colours work there
+shell-integration-features = ssh-terminfo,ssh-env
