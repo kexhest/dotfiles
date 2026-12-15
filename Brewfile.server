@@ -1,8 +1,12 @@
 # Mac mini homelab server. Services themselves are configured in the homelab repo.
 brew 'beszel-agent'
 brew 'cloudflared'
+# Muninn (homelab repo): git-lfs for the vault's audio and files.
+brew 'git-lfs'
 # Apple GPU stats for the Beszel agent (GPU_COLLECTOR=macmon in the homelab repo).
 brew 'macmon'
+# Muninn's gateway; pinned, because Full Disk Access belongs to this exact Node binary.
+brew 'node@24'
 brew 'ollama'
 # The only Tailscale variant that runs before login; started as a system service by script/server.
 brew 'tailscale'
